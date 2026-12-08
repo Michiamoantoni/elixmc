@@ -1,0 +1,522 @@
+/* ==========================================================
+   ElixMC Theme — admin.css per l'Admin Panel di Pterodactyl (AdminLTE)
+   Stessa grafica del pannello utente: navy scuro, accento blu,
+   pulsanti a pillola, barra icone verticale a sinistra.
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+    --elix-bg: #050a14;
+    --elix-bg-2: #0a1222;
+    --elix-card: #0d1729;
+    --elix-card-2: #111e36;
+    --elix-border: rgba(80, 140, 255, 0.18);
+    --elix-border-strong: rgba(80, 140, 255, 0.45);
+    --elix-accent: #2f7bff;
+    --elix-accent-2: #5aa2ff;
+    --elix-accent-dark: #1d56c9;
+    --elix-text: #eef3ff;
+    --elix-muted: #8a98b5;
+    --elix-glow: 0 0 24px rgba(47, 123, 255, 0.35);
+    --elix-radius: 14px;
+    --elix-pill: 999px;
+    --elix-rail: 88px;      /* larghezza barra icone */
+    --elix-header: 50px;    /* altezza header */
+}
+
+/* ---------- Base ---------- */
+html, body, .skin-blue .wrapper, .wrapper, .content-wrapper, .right-side {
+    background: var(--elix-bg) !important;
+    color: var(--elix-text);
+    font-family: 'Nunito', sans-serif !important;
+}
+
+body {
+    background:
+        radial-gradient(900px 500px at 50% -10%, rgba(47, 123, 255, 0.18), transparent 70%),
+        radial-gradient(700px 400px at 90% 100%, rgba(47, 123, 255, 0.08), transparent 70%),
+        var(--elix-bg) !important;
+    background-attachment: fixed !important;
+}
+
+.content-wrapper, .right-side { background: transparent !important; }
+
+h1, h2, h3, h4, h5, h6, .content-header > h1 {
+    font-family: 'Baloo 2', sans-serif !important;
+    color: var(--elix-text);
+    letter-spacing: .01em;
+}
+
+.content-header > h1 small { color: var(--elix-muted) !important; }
+.content-header > .breadcrumb > li > a,
+.content-header > .breadcrumb > li.active,
+.breadcrumb > li + li:before { color: var(--elix-muted) !important; }
+.content-header > .breadcrumb { background: transparent !important; }
+
+a { color: var(--elix-accent-2); transition: color .2s ease, background .2s ease; }
+a:hover, a:focus { color: #fff; }
+
+::selection { background: var(--elix-accent); color: #fff; }
+
+* { scrollbar-width: thin; scrollbar-color: var(--elix-accent-dark) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--elix-accent-dark); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+.text-muted, .help-block, small { color: var(--elix-muted) !important; }
+hr { border-top-color: var(--elix-border) !important; }
+code, pre {
+    background: #03070f !important;
+    color: var(--elix-accent-2) !important;
+    border: 1px solid var(--elix-border) !important;
+    border-radius: 8px;
+}
+
+/* ---------- Header ---------- */
+.skin-blue .main-header,
+.skin-blue .main-header .navbar {
+    background: rgba(5, 10, 20, 0.97) !important;
+    border-bottom: 1px solid var(--elix-border);
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.45);
+}
+
+.skin-blue .main-header .logo {
+    background: transparent !important;
+    border-right: none !important;
+    font-family: 'Baloo 2', sans-serif !important;
+    font-weight: 800;
+    letter-spacing: .02em;
+    color: var(--elix-accent-2) !important;
+}
+
+.skin-blue .main-header .logo:hover { background: rgba(47, 123, 255, 0.12) !important; }
+
+/* Logo ElixMC accanto al nome (file: /public/assets/elix-logo.png) */
+.skin-blue .main-header .logo {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.skin-blue .main-header .logo::before {
+    content: "";
+    flex: none;
+    width: 34px;
+    height: 34px;
+    background: url('/assets/elix-logo.png') center / contain no-repeat;
+    filter: drop-shadow(0 0 8px rgba(47, 123, 255, 0.55));
+}
+
+.skin-blue .main-header .navbar .nav > li > a,
+.skin-blue .main-header .navbar .sidebar-toggle {
+    color: var(--elix-text) !important;
+    font-weight: 700;
+}
+
+.skin-blue .main-header .navbar .nav > li > a:hover,
+.skin-blue .main-header .navbar .nav > li > a:focus,
+.skin-blue .main-header .navbar .nav .open > a,
+.skin-blue .main-header .navbar .sidebar-toggle:hover {
+    background: rgba(47, 123, 255, 0.16) !important;
+    color: var(--elix-accent-2) !important;
+}
+
+.navbar-nav > .user-menu > .dropdown-menu,
+.dropdown-menu {
+    background: var(--elix-card) !important;
+    border: 1px solid var(--elix-border-strong) !important;
+    border-radius: var(--elix-radius) !important;
+    box-shadow: var(--elix-glow), 0 20px 50px rgba(0, 0, 0, 0.6) !important;
+}
+
+.dropdown-menu > li > a { color: var(--elix-text) !important; }
+.dropdown-menu > li > a:hover { background: rgba(47, 123, 255, 0.16) !important; }
+
+/* ---------- Barra laterale (icone, a sinistra su desktop) ---------- */
+.skin-blue .main-sidebar,
+.skin-blue .left-side {
+    background: linear-gradient(180deg, rgba(10, 18, 34, 0.95), rgba(5, 10, 20, 0.97)) !important;
+    box-shadow: 8px 0 40px rgba(0, 0, 0, 0.45);
+}
+
+.skin-blue .sidebar a { color: var(--elix-muted) !important; }
+
+.skin-blue .sidebar-menu > li.header {
+    background: transparent !important;
+    color: var(--elix-muted) !important;
+    text-transform: uppercase;
+    font-size: .7rem;
+    letter-spacing: .1em;
+    font-weight: 800;
+}
+
+.skin-blue .sidebar-menu > li > a {
+    border-left: none !important;
+    border-radius: 16px;
+    margin: 4px 10px;
+    font-weight: 700;
+}
+
+.skin-blue .sidebar-menu > li:hover > a,
+.skin-blue .sidebar-menu > li > a:hover {
+    background: rgba(47, 123, 255, 0.14) !important;
+    color: var(--elix-text) !important;
+}
+
+.skin-blue .sidebar-menu > li.active > a {
+    background: rgba(47, 123, 255, 0.2) !important;
+    color: var(--elix-accent-2) !important;
+    box-shadow: inset -3px 0 0 var(--elix-accent), 0 0 18px rgba(47, 123, 255, 0.3);
+}
+
+.skin-blue .sidebar-menu .treeview-menu { background: rgba(3, 7, 15, 0.6) !important; border-radius: 12px; margin: 0 10px; }
+.skin-blue .sidebar-menu .treeview-menu > li > a { color: var(--elix-muted) !important; }
+.skin-blue .sidebar-menu .treeview-menu > li.active > a,
+.skin-blue .sidebar-menu .treeview-menu > li > a:hover { color: var(--elix-accent-2) !important; }
+
+@media (min-width: 768px) {
+    /* Header: logo a sinistra, resto della barra a tutta larghezza */
+    .skin-blue .main-header .logo { width: 230px; }
+    .main-header .navbar { margin-left: 230px !important; margin-right: 0 !important; }
+
+    /* Barra icone fissa a SINISTRA */
+    .main-sidebar {
+        left: 0 !important;
+        right: auto !important;
+        width: var(--elix-rail) !important;
+        overflow: hidden;
+        border-right: 1px solid var(--elix-border);
+        border-left: none;
+        transition: width .25s ease;
+        z-index: 1020;
+    }
+
+    /* Barra espansa: mouse sulla barra OPPURE su uno dei pulsanti in basso.
+       Si allarga tutto insieme (barra + pulsanti + scritte). */
+    body:is(:has(.main-sidebar:hover), :has(.main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):hover)) .main-sidebar {
+        width: 230px !important;
+        box-shadow: 12px 0 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .sidebar-menu > li > a {
+        display: flex !important;
+        align-items: center;
+        white-space: nowrap;
+        padding: 14px 18px !important;
+        font-size: 15px;
+    }
+
+    .sidebar-menu > li > a > .fa,
+    .sidebar-menu > li > a > .fas,
+    .sidebar-menu > li > a > .far,
+    .sidebar-menu > li > a > .glyphicon,
+    .sidebar-menu > li > a > i {
+        width: 36px;
+        margin-right: 12px;
+        font-size: 1.15rem;
+        text-align: center;
+        flex: none;
+    }
+
+    .sidebar-menu > li > a > span { opacity: 0; transition: opacity .2s ease; }
+    body:is(:has(.main-sidebar:hover), :has(.main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):hover)) .sidebar-menu > li > a > span { opacity: 1; }
+
+    .sidebar-menu > li.header { opacity: 0; transition: opacity .2s ease; white-space: nowrap; }
+    body:is(:has(.main-sidebar:hover), :has(.main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):hover)) .sidebar-menu > li.header { opacity: 1; }
+
+    /* Spazio in fondo al menu per non finire sotto i 3 pulsanti */
+    .sidebar-menu { padding-bottom: 190px; }
+
+    /* Il contenuto lascia spazio alla barra a sinistra */
+    .content-wrapper, .right-side, .main-footer {
+        margin-right: 0 !important;
+        margin-left: var(--elix-rail) !important;
+    }
+
+    /* ---- Pulsanti spostati dall'header alla barra (in basso) ----
+       Estensioni, Dashboard, Logout: riconosciuti dal contenuto, non dalla posizione.
+       Nell'header restano solo nome e avatar. */
+
+    /* <li> vuoti (Pterodactyl annida dei <li>): nascosti */
+    .main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):not(:has(a)) { display: none !important; }
+
+    .main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):has(> a) {
+        position: fixed !important;
+        float: none !important;
+        margin: 0 !important;
+        left: 10px;
+        bottom: 124px;                       /* default = Estensioni */
+        width: calc(var(--elix-rail) - 20px);
+        height: 48px;
+        overflow: hidden;
+        z-index: 1040;
+        background: #050a14;                 /* stesso colore del fondo barra */
+        border: none;
+        border-radius: 16px;
+        transition: width .25s ease, background .2s ease;
+    }
+    .main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):has(> a):has(> a .fa-server) { bottom: 68px; }
+    .main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):has(> a):is(:has(> a[href*="logout"]), :has(> a#logoutButton), :has(> a .fa-sign-out)) { bottom: 12px; }
+
+    body:is(:has(.main-sidebar:hover), :has(.main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):hover)) .main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):has(> a) { width: 210px; }
+
+    .main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):has(> a):hover {
+        background: linear-gradient(rgba(47, 123, 255, 0.14), rgba(47, 123, 255, 0.14)), #050a14;
+    }
+    .main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):has(> a):hover > a { color: var(--elix-text) !important; }
+
+    .main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):has(> a) > a {
+        display: flex !important;
+        align-items: center;
+        height: 100%;
+        padding: 0 18px !important;
+        white-space: nowrap;
+        background: transparent !important;
+        color: var(--elix-muted) !important;
+        font-weight: 700;
+        font-size: 15px;
+    }
+
+    .main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):has(> a) > a i,
+    .main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):has(> a) > a .fa {
+        width: 36px;
+        margin-right: 12px;
+        font-size: 1.15rem;
+        text-align: center;
+        flex: none;
+    }
+
+    /* Scritte */
+    .main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):has(> a) > a::after {
+        content: "Estensioni";
+        font-family: 'Nunito', sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        opacity: 0;
+        transition: opacity .2s ease;
+    }
+    body:is(:has(.main-sidebar:hover), :has(.main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):hover)) .main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):has(> a) > a::after { opacity: 1; }
+    .main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):has(> a):has(> a .fa-server) > a::after { content: "Dashboard"; }
+    .main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):has(> a):is(:has(> a[href*="logout"]), :has(> a#logoutButton), :has(> a .fa-sign-out)) > a::after { content: "Logout"; }
+
+    /* Logout rosso */
+    .main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):has(> a):is(:has(> a[href*="logout"]), :has(> a#logoutButton), :has(> a .fa-sign-out)):hover {
+        background: linear-gradient(rgba(224, 49, 49, 0.18), rgba(224, 49, 49, 0.18)), #050a14;
+    }
+    .main-header .navbar-custom-menu .navbar-nav > li:not(.user-menu):has(> a):is(:has(> a[href*="logout"]), :has(> a#logoutButton), :has(> a .fa-sign-out)):hover > a { color: #ff8a8a !important; }
+}
+
+/* ---------- Box / contenitori ---------- */
+.box {
+    background: rgba(13, 23, 41, 0.82) !important;
+    border: 1px solid var(--elix-border) !important;
+    border-top: 3px solid var(--elix-border-strong) !important;
+    border-radius: var(--elix-radius) !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4) !important;
+    color: var(--elix-text);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.box.box-primary, .box.box-info { border-top-color: var(--elix-accent) !important; }
+.box.box-danger { border-top-color: #e03131 !important; }
+.box.box-success { border-top-color: #1fa65a !important; }
+.box.box-warning { border-top-color: #f0a41c !important; }
+
+.box-header { color: var(--elix-text) !important; }
+.box-header.with-border { border-bottom: 1px solid var(--elix-border) !important; }
+.box-header .box-title { font-family: 'Baloo 2', sans-serif; font-weight: 700; }
+.box-footer {
+    background: transparent !important;
+    border-top: 1px solid var(--elix-border) !important;
+    border-radius: 0 0 var(--elix-radius) var(--elix-radius);
+}
+
+.small-box, .info-box {
+    border-radius: var(--elix-radius) !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4) !important;
+}
+
+.info-box { background: var(--elix-card) !important; color: var(--elix-text) !important; border: 1px solid var(--elix-border); }
+.info-box-icon { border-radius: var(--elix-radius) 0 0 var(--elix-radius) !important; }
+
+.callout, .alert {
+    background: var(--elix-card) !important;
+    border: 1px solid var(--elix-border-strong) !important;
+    border-radius: var(--elix-radius) !important;
+    color: var(--elix-text) !important;
+}
+
+/* ---------- Schede (tab) ---------- */
+.nav-tabs-custom {
+    background: rgba(13, 23, 41, 0.82) !important;
+    border-radius: var(--elix-radius) !important;
+    border: 1px solid var(--elix-border);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4) !important;
+}
+
+.nav-tabs-custom > .nav-tabs { border-bottom: 1px solid var(--elix-border) !important; }
+.nav-tabs-custom > .nav-tabs > li { border-top: none !important; margin-right: 4px; }
+.nav-tabs-custom > .nav-tabs > li > a {
+    color: var(--elix-muted) !important;
+    font-weight: 700;
+    border-radius: var(--elix-pill) !important;
+    border: none !important;
+}
+.nav-tabs-custom > .nav-tabs > li > a:hover { color: var(--elix-text) !important; background: rgba(47, 123, 255, 0.12) !important; }
+.nav-tabs-custom > .nav-tabs > li.active > a,
+.nav-tabs-custom > .nav-tabs > li.active:hover > a {
+    background: rgba(47, 123, 255, 0.2) !important;
+    color: var(--elix-accent-2) !important;
+}
+.nav-tabs-custom > .tab-content { background: transparent !important; color: var(--elix-text); }
+
+/* ---------- Pulsanti a pillola ---------- */
+.btn {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800 !important;
+    letter-spacing: .03em;
+    border-radius: var(--elix-pill) !important;
+    border: none !important;
+    transition: all .2s ease !important;
+}
+
+.btn:active { transform: translateY(2px); }
+
+.btn-primary, .btn-info {
+    background: linear-gradient(180deg, var(--elix-accent-2), var(--elix-accent)) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 0 var(--elix-accent-dark), var(--elix-glow) !important;
+}
+.btn-primary:hover, .btn-info:hover { background: linear-gradient(180deg, #7bb6ff, var(--elix-accent)) !important; }
+
+.btn-danger {
+    background: linear-gradient(180deg, #ff6b6b, #e03131) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 0 #9c1f1f !important;
+}
+
+.btn-success {
+    background: linear-gradient(180deg, #4cd98a, #1fa65a) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 0 #14703c !important;
+}
+
+.btn-warning {
+    background: linear-gradient(180deg, #ffc857, #f0a41c) !important;
+    color: #1b1300 !important;
+    box-shadow: 0 4px 0 #a06c0a !important;
+}
+
+.btn-default {
+    background: var(--elix-card-2) !important;
+    color: var(--elix-text) !important;
+    border: 1px solid var(--elix-border-strong) !important;
+}
+.btn-default:hover { background: #17274a !important; }
+
+/* ---------- Form ---------- */
+.form-control, .input-group-addon, select, textarea, input[type="text"], input[type="password"],
+input[type="email"], input[type="number"] {
+    background: var(--elix-bg-2) !important;
+    color: var(--elix-text) !important;
+    border: 1px solid var(--elix-border) !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    font-family: 'Nunito', sans-serif;
+}
+
+.input-group-addon { background: var(--elix-card-2) !important; color: var(--elix-muted) !important; }
+
+.form-control:focus {
+    border-color: var(--elix-accent) !important;
+    box-shadow: 0 0 0 3px rgba(47, 123, 255, 0.28) !important;
+}
+
+.form-control[disabled], .form-control[readonly] { opacity: .65; }
+.form-control::placeholder { color: #5b6a88 !important; }
+
+label, .control-label {
+    color: var(--elix-muted) !important;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: .72rem;
+    letter-spacing: .08em;
+}
+
+/* Select2 */
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple {
+    background: var(--elix-bg-2) !important;
+    border: 1px solid var(--elix-border) !important;
+    border-radius: 10px !important;
+}
+.select2-container--default .select2-selection--single .select2-selection__rendered { color: var(--elix-text) !important; }
+.select2-dropdown { background: var(--elix-card) !important; border: 1px solid var(--elix-border-strong) !important; color: var(--elix-text); }
+.select2-container--default .select2-results__option--highlighted[aria-selected] { background: var(--elix-accent) !important; }
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+    background: var(--elix-accent-dark) !important;
+    border: none !important;
+    color: #fff !important;
+    border-radius: var(--elix-pill) !important;
+}
+
+/* ---------- Tabelle ---------- */
+.table { color: var(--elix-text); background: transparent !important; }
+.table > thead > tr > th {
+    color: var(--elix-muted);
+    text-transform: uppercase;
+    font-size: .72rem;
+    letter-spacing: .08em;
+    border-bottom: 1px solid var(--elix-border) !important;
+}
+.table > tbody > tr > td, .table > tbody > tr > th,
+.table > tfoot > tr > td, .table > tfoot > tr > th { border-top: 1px solid var(--elix-border) !important; background: transparent !important; }
+.table-striped > tbody > tr:nth-of-type(odd) { background: rgba(17, 30, 54, 0.5) !important; }
+.table-hover > tbody > tr:hover { background: rgba(47, 123, 255, 0.1) !important; }
+.table-bordered, .table-bordered > thead > tr > th, .table-bordered > tbody > tr > td { border-color: var(--elix-border) !important; }
+
+/* Paginazione */
+.pagination > li > a, .pagination > li > span {
+    background: var(--elix-card) !important;
+    border: 1px solid var(--elix-border) !important;
+    color: var(--elix-text) !important;
+}
+.pagination > .active > a, .pagination > .active > span { background: var(--elix-accent) !important; border-color: var(--elix-accent) !important; }
+
+/* ---------- Etichette / progress ---------- */
+.label, .badge { border-radius: var(--elix-pill) !important; font-weight: 800; }
+.label-default { background: var(--elix-card-2) !important; }
+.label-primary, .label-info { background: var(--elix-accent) !important; }
+
+.progress { background: var(--elix-bg-2) !important; border-radius: var(--elix-pill) !important; }
+.progress-bar, .progress-bar-primary { background: linear-gradient(90deg, var(--elix-accent), var(--elix-accent-2)) !important; }
+
+/* ---------- Modal ---------- */
+.modal-backdrop.in { background: rgba(2, 5, 12, 0.85) !important; }
+.modal-content {
+    background: var(--elix-card) !important;
+    border: 1px solid var(--elix-border-strong) !important;
+    border-radius: 20px !important;
+    color: var(--elix-text);
+    box-shadow: var(--elix-glow), 0 30px 80px rgba(0, 0, 0, 0.6) !important;
+}
+.modal-header, .modal-footer { border-color: var(--elix-border) !important; }
+.close { color: var(--elix-text) !important; text-shadow: none !important; opacity: .7; }
+
+/* ---------- Footer ---------- */
+.main-footer {
+    background: rgba(5, 10, 20, 0.85) !important;
+    border-top: 1px solid var(--elix-border) !important;
+    color: var(--elix-muted) !important;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+    .skin-blue .main-header .navbar { backdrop-filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
